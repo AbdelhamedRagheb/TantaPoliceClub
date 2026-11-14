@@ -1,0 +1,172 @@
+:root {
+    --cream: #f5ebe0;
+    --latte: #e3d5ca;
+    --caramel: #c68b59;
+    --mocha: #6f4e37;
+    --espresso: #3e2723;
+    --card-bg: #fffaf3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;          /* correct height on mobile browsers with a moving address bar */
+    display: flex;
+    flex-direction: column;
+    background: var(--cream);
+    color: var(--espresso);
+    text-align: center;
+    font-family: "Cairo", Tahoma, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Logo ---------- */
+.logo-container {
+    width: 100%;
+    padding: 20px 16px 0;
+    margin-bottom: clamp(20px, 5vw, 32px);
+}
+
+.logo {
+    width: 70%;
+    max-width: 280px;
+    height: auto;
+}
+
+/* ---------- Cards ---------- */
+.page {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 0 16px 32px;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.card {
+    display: block;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--latte);
+    border-top: 4px solid var(--caramel);
+    box-shadow: 0 4px 12px rgba(62, 39, 35, 0.15);
+    color: var(--espresso);
+    text-decoration: none;
+    transition: transform 0.15s ease;
+}
+
+.card:active {
+    transform: scale(0.98);
+}
+
+.card:focus-visible {
+    outline: 3px solid var(--caramel);
+    outline-offset: 3px;
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 0;
+    padding: 14px 16px;
+    font-size: clamp(1.05rem, 4.5vw, 1.25rem);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    background: var(--espresso);
+    color: var(--latte);
+    padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+    font-size: 0.9rem;
+}
+
+.footer p {
+    margin: 4px 0;
+}
+
+.footer .club-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.footer .contact {
+    margin: 10px 0 14px;
+}
+
+.footer .phone {
+    color: var(--caramel);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.footer .phone:hover {
+    text-decoration: underline;
+}
+
+.footer .copyright {
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(227, 213, 202, 0.25);
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Hover effect only on devices with a mouse */
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* Tablets and larger: cards in a row */
+@media (min-width: 768px) {
+    .cards {
+        flex-direction: row;
+        max-width: 960px;
+    }
+
+    .card {
+        flex: 1;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+    .page {
+        padding: 0 12px 24px;
+    }
+
+    .footer {
+        font-size: 0.8rem;
+    }
+
+    .footer .copyright {
+        font-size: 0.72rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
+}
